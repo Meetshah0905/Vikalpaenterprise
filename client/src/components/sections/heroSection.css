@@ -1,0 +1,49 @@
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(1.05);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes fadeOutScale {
+  from {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.05);
+    filter: blur(4px);
+  }
+}
+
+@keyframes gentleFloat {
+  0% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.01);
+  }
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+}
+
+.hero-image-transition-in {
+  animation: fadeInScale 1200ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.hero-image-transition-out {
+  animation: fadeOutScale 1200ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.hero-image-idle {
+  animation: gentleFloat 6s ease-in-out infinite;
+} 
